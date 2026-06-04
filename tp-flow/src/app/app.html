@@ -1,0 +1,62 @@
+ @if (usuarioLogeado) {
+  <p>bienvenido</p>
+  <button (click)="logOut()">cerrar sesion</button>
+
+ }
+
+ @else {
+  <p>inicia sesion</p>
+  <button (click)="login()">iniciar sesion</button>
+ }
+
+ <hr>
+
+ <button (click)="vaciarlista()">vaciar lista</button>
+
+@for (producto of productos; track producto.id; let i = $index, last = $last) {
+  <div class="card"></div>
+{{ i + 1 }}. {{ producto.nombre }} - {{ producto.precio }}
+}
+@empty {
+  <p>lista vaciada</p>
+}
+
+<!--ej 4-->
+<input [(ngModel)]="busqueda" placeholder="Buscar producto...">
+<p>{{ productosFiltradas.length }} resultado </p>
+
+@for (p of productosFiltradas; track p.id) {
+<div class="card">
+
+<h3>{{ p.nombre}}</h3>
+<span>{{ p.precio }}</span>
+
+</div>
+} @empty {
+<p>No se encontraron productos para  "{{ busqueda }}"</p>
+}
+
+<hr>
+
+<!--desafio-->
+<select [(ngModel)]="categoria">
+ <option value="electronica">Electronica</option>
+ <option value="ropa">Ropa</option>
+ <option value="comida">Comida</option>
+ <option value="otro">Otro</option>
+</select>
+
+@switch (categoria) {
+  @case ('electronica') {
+    <p>1- categoria: Electronica</p>
+  }
+  @case ('ropa') {
+    <p>2- categorias: ropa</p>
+  }
+  @case ('comida') {
+    <p>3- categoria: comida</p>
+  }
+  @case ('otro') {
+    <p>4- categoria: general</p>
+  }
+}
